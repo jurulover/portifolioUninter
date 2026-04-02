@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  PORTFÓLIO - Bruno dos Santos Marques Godoys
+  formacao.html — Página "Formação"
+  Disciplina: Fundamentos da Programação Web — UNINTER
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Godoys — Formação</title>
+  <!-- Folha de estilos global -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVEGAÇÃO — idêntica em todas as páginas
+       ============================================================ -->
+  <nav>
+    <a href="index.html" class="nav-logo">bsg.dev</a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Sobre mim</a></li>
+      <li><a href="formacao.html">Formação</a></li>
+      <li><a href="portfolio.html">Portfólio</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+
+    <button id="theme-toggle" title="Alternar tema">☀️</button>
+
+    <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL
+       ============================================================ -->
+  <main>
+    <section class="section">
+      <!-- Título da seção -->
+      <p class="section-label">Minha trajetória</p>
+      <h1 class="section-title">Formação</h1>
+
+      <!-- === Linha do tempo educacional === -->
+      <p class="section-label">Educação</p>
+      <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:2rem;">
+        Cursos e Graduação
+      </h2>
+
+      <div class="timeline">
+
+        <!-- Item 1: Graduação -->
+        <div class="timeline-item">
+          <p class="timeline-date">2024 — presente</p>
+          <h3>Ciências da Computação</h3>
+          <p>UNINTER</p>
+          <!-- Tags de disciplinas relevantes -->
+          <div class="tags">
+            <span class="tag">Algoritmos</span>
+            <span class="tag">Estruturas de Dados</span>
+            <span class="tag">Programação Web</span>
+            <span class="tag">Banco de Dados</span>
+          </div>
+        </div>
+
+        <!-- Item 2: Curso de Node.js -->
+        <div class="timeline-item">
+          <p class="timeline-date">2025</p>
+          <h3>Curso de Node.js</h3>
+          <p>NodeAIOT — Desenvolvimento back-end com Node.js, APIs REST e automações.</p>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">API REST</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Linha separadora -->
+      <hr class="divider" />
+
+      <!-- === Habilidades técnicas === -->
+      <p class="section-label">Tecnologias</p>
+      <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:1.5rem;">
+        Habilidades técnicas
+      </h2>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3>Front-end</h3>
+          <p>HTML5, CSS3 e JavaScript puro para construção de interfaces.</p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+
+          </div>
+        </div>
+
+
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>Ferramentas</h3>
+          <p>Versionamento de código e colaboração com Git e GitHub.</p>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linha separadora -->
+      <hr class="divider" />
+
+      <!-- === Idiomas com barra de progresso === -->
+      <p class="section-label">Comunicação</p>
+      <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:0.5rem;">
+        Idiomas
+      </h2>
+
+      <div class="lang-grid">
+        <!-- Idioma 1: Português -->
+        <div class="lang-card">
+          <h4>🇧🇷 Português</h4>
+          <div class="progress-bar">
+            <!-- Largura definida via style inline para representar o nível -->
+            <div class="progress-fill" style="width: 100%;"></div>
+          </div>
+          <p class="lang-level">Nativo</p>
+        </div>
+
+        <!-- Idioma 2: Inglês -->
+        <div class="lang-card">
+          <h4>🇺🇸 Inglês</h4>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 100%;"></div>
+          </div>
+          <p class="lang-level">Fluente</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ
+       ============================================================ -->
+  <footer>
+    <p>
+      &copy; 2025 Bruno dos Santos Marques Godoys &mdash;
+      <a href="mailto:bruallejo@gmail.com">bruallejo@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- Script de navegação e tema -->
+  <script src="nav.js"></script>
+
+</body>
+</html>

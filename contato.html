@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!--
+  PORTFÓLIO - Bruno dos Santos Marques Godoys
+  contato.html — Página "Contato"
+  Formulário com validação em JavaScript puro e modal de confirmação
+  Disciplina: Fundamentos da Programação Web — UNINTER
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Godoys — Contato</title>
+  <!-- Folha de estilos global -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVEGAÇÃO — idêntica em todas as páginas
+       ============================================================ -->
+  <nav>
+    <a href="index.html" class="nav-logo">bsg.dev</a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Sobre mim</a></li>
+      <li><a href="formacao.html">Formação</a></li>
+      <li><a href="portfolio.html">Portfólio</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+
+    <button id="theme-toggle" title="Alternar tema">☀️</button>
+
+    <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL
+       ============================================================ -->
+  <main>
+    <section class="section">
+      <!-- Título da seção -->
+      <p class="section-label">Vamos conversar</p>
+      <h1 class="section-title">Contato</h1>
+
+      <!-- Layout de duas colunas: info + formulário -->
+      <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; align-items: start;">
+
+        <!-- Coluna esquerda: informações de contato -->
+        <div>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7;">
+            Tem um projeto em mente, uma dúvida ou só quer trocar uma ideia?
+            Preencha o formulário ou entre em contato diretamente.
+          </p>
+
+          <!-- E-mail direto -->
+          <div style="margin-bottom: 1.5rem;">
+            <p style="font-family: 'Space Mono', monospace; font-size: 0.72rem;
+                      letter-spacing: 0.1em; text-transform: uppercase;
+                      color: var(--text-secondary); margin-bottom: 0.4rem;">
+              E-mail
+            </p>
+            <a href="mailto:bruallejo@gmail.com"
+               style="color: var(--accent); text-decoration: none; font-size: 0.95rem;">
+              bruallejo@gmail.com
+            </a>
+          </div>
+
+          <!-- GitHub -->
+          <div>
+            <p style="font-family: 'Space Mono', monospace; font-size: 0.72rem;
+                      letter-spacing: 0.1em; text-transform: uppercase;
+                      color: var(--text-secondary); margin-bottom: 0.4rem;">
+              GitHub
+            </p>
+            <a href="https://github.com/jurulover"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="color: var(--accent); text-decoration: none; font-size: 0.95rem;">
+              github.com/jurulover
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna direita: formulário com validação em JS -->
+        <div>
+          <!--
+            Formulário de contato
+            A validação e o envio simulado são feitos 100% em JavaScript (abaixo)
+            Não há ação real de envio — é uma simulação conforme solicitado na atividade
+          -->
+          <form id="contact-form" novalidate>
+
+            <!-- Campo: Nome -->
+            <div class="form-group">
+              <label for="nome">Nome</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Seu nome completo"
+                autocomplete="name"
+              />
+              <!-- Mensagem de erro exibida via JS -->
+              <p class="field-error" id="erro-nome">Por favor, informe seu nome.</p>
+            </div>
+
+            <!-- Campo: E-mail -->
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="seu@email.com"
+                autocomplete="email"
+              />
+              <!-- Mensagem de erro exibida via JS -->
+              <p class="field-error" id="erro-email">
+                Por favor, informe um e-mail válido (ex: usuario@dominio.com).
+              </p>
+            </div>
+
+            <!-- Campo: Mensagem -->
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea
+                id="mensagem"
+                name="mensagem"
+                rows="5"
+                placeholder="Escreva sua mensagem aqui..."
+              ></textarea>
+              <!-- Mensagem de erro exibida via JS -->
+              <p class="field-error" id="erro-mensagem">Por favor, escreva sua mensagem.</p>
+            </div>
+
+            <!-- Botão de envio -->
+            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.85rem;">
+              Enviar mensagem
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ
+       ============================================================ -->
+  <footer>
+    <p>
+      &copy; 2025 Bruno dos Santos Marques Godoys &mdash;
+      <a href="mailto:bruallejo@gmail.com">bruallejo@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- ============================================================
+       MODAL de confirmação de envio
+       Aparece após o envio bem-sucedido do formulário
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-icon">✅</div>
+      <h3 id="modal-title">Mensagem enviada!</h3>
+      <p>Obrigado pelo contato, Bruno! Em breve responderei sua mensagem.</p>
+      <!-- Botão para fechar o modal -->
+      <button class="btn btn-primary" id="modal-close" style="width: 100%;">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Script de navegação e tema (compartilhado) -->
+  <script src="nav.js"></script>
+
+  <!-- ============================================================
+       SCRIPT DE VALIDAÇÃO DO FORMULÁRIO
+       Feito em JavaScript puro, sem bibliotecas ou frameworks
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* === Referências aos elementos do formulário === */
+      var form       = document.getElementById('contact-form');
+      var campoNome  = document.getElementById('nome');
+      var campoEmail = document.getElementById('email');
+      var campoMsg   = document.getElementById('mensagem');
+
+      /* === Referências às mensagens de erro === */
+      var erroNome  = document.getElementById('erro-nome');
+      var erroEmail = document.getElementById('erro-email');
+      var erroMsg   = document.getElementById('erro-mensagem');
+
+      /* === Referências ao modal === */
+      var overlay    = document.getElementById('modal-overlay');
+      var btnFechar  = document.getElementById('modal-close');
+
+      /* ---------------------------------------------------
+         Função: validar e-mail com expressão regular
+         Aceita o formato usuario@dominio.com
+      --------------------------------------------------- */
+      function emailValido(email) {
+        var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return regex.test(email.trim());
+      }
+
+      /* ---------------------------------------------------
+         Função auxiliar: exibe ou esconde erro de um campo
+         @param campo   — elemento input/textarea
+         @param erroEl  — parágrafo de erro correspondente
+         @param mostrar — true para mostrar, false para esconder
+      --------------------------------------------------- */
+      function toggleErro(campo, erroEl, mostrar) {
+        if (mostrar) {
+          campo.classList.add('error');
+          erroEl.classList.add('visible');
+        } else {
+          campo.classList.remove('error');
+          erroEl.classList.remove('visible');
+        }
+      }
+
+      /* ---------------------------------------------------
+         Limpa erros ao usuário começar a digitar
+      --------------------------------------------------- */
+      campoNome.addEventListener('input', function () {
+        toggleErro(campoNome, erroNome, false);
+      });
+
+      campoEmail.addEventListener('input', function () {
+        toggleErro(campoEmail, erroEmail, false);
+      });
+
+      campoMsg.addEventListener('input', function () {
+        toggleErro(campoMsg, erroMsg, false);
+      });
+
+      /* ---------------------------------------------------
+         Evento de envio do formulário
+         Realiza a validação antes de "enviar"
+      --------------------------------------------------- */
+      form.addEventListener('submit', function (evento) {
+        // Impede o comportamento padrão (recarregar a página)
+        evento.preventDefault();
+
+        var nome  = campoNome.value.trim();
+        var email = campoEmail.value.trim();
+        var msg   = campoMsg.value.trim();
+
+        // Flag de validade geral
+        var valido = true;
+
+        /* Validação: campo Nome vazio */
+        if (nome === '') {
+          toggleErro(campoNome, erroNome, true);
+          valido = false;
+        }
+
+        /* Validação: e-mail vazio ou formato inválido */
+        if (email === '' || !emailValido(email)) {
+          toggleErro(campoEmail, erroEmail, true);
+          valido = false;
+        }
+
+        /* Validação: mensagem vazia */
+        if (msg === '') {
+          toggleErro(campoMsg, erroMsg, true);
+          valido = false;
+        }
+
+        /* Se todos os campos são válidos, simula o envio */
+        if (valido) {
+          // Limpa os campos do formulário após "envio"
+          form.reset();
+
+          // Exibe o modal de confirmação
+          overlay.classList.add('visible');
+
+          // Foca no botão de fechar para acessibilidade
+          btnFechar.focus();
+        }
+      });
+
+      /* ---------------------------------------------------
+         Fecha o modal ao clicar no botão "Fechar"
+      --------------------------------------------------- */
+      btnFechar.addEventListener('click', function () {
+        overlay.classList.remove('visible');
+      });
+
+      /* ---------------------------------------------------
+         Fecha o modal ao clicar fora da caixa (no overlay)
+      --------------------------------------------------- */
+      overlay.addEventListener('click', function (evento) {
+        if (evento.target === overlay) {
+          overlay.classList.remove('visible');
+        }
+      });
+
+      /* ---------------------------------------------------
+         Fecha o modal com a tecla Escape (acessibilidade)
+      --------------------------------------------------- */
+      document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape' && overlay.classList.contains('visible')) {
+          overlay.classList.remove('visible');
+        }
+      });
+
+    }()); // IIFE: encapsula o escopo para evitar poluição global
+  </script>
+
+</body>
+</html>

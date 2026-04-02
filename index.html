@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+  PORTFÓLIO - Bruno dos Santos Marques Godoys
+  index.html — Página "Sobre mim"
+  Disciplina: Fundamentos da Programação Web — UNINTER
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Godoys — Sobre mim</title>
+  <!-- Folha de estilos global -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVEGAÇÃO — fixa no topo, presente em todas as páginas
+       ============================================================ -->
+  <nav>
+    <!-- Logo / nome abreviado -->
+    <a href="index.html" class="nav-logo">bsg.dev</a>
+
+    <!-- Links do menu -->
+    <ul class="nav-links">
+      <li><a href="index.html">Sobre mim</a></li>
+      <li><a href="formacao.html">Formação</a></li>
+      <li><a href="portfolio.html">Portfólio</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+
+    <!-- Botão de alternância de tema (claro/escuro) -->
+    <button id="theme-toggle" title="Alternar tema">☀️</button>
+
+    <!-- Botão hambúrguer para telas pequenas -->
+    <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL
+       ============================================================ -->
+  <main>
+    <!-- === Seção Hero === -->
+    <section class="hero">
+      <div class="hero-content">
+        <!-- Tag de introdução acima do nome -->
+        <p class="hero-tag">Olá, mundo!</p>
+
+        <!-- Nome e título -->
+        <h1>
+          Bruno<br />
+          <span>Godoys</span>
+        </h1>
+
+        <!-- Descrição curta -->
+        <p class="hero-desc">
+          Estudante de Ciências da Computação na UNINTER,
+          apaixonado por desenvolvimento de software, lógica e tecnologia.
+          Transformando linhas de código em soluções reais.
+        </p>
+
+        <!-- Botões de chamada para ação -->
+        <div class="btn-group">
+          <a href="portfolio.html" class="btn btn-primary">Ver projetos</a>
+          <a href="contato.html" class="btn btn-outline">Fale comigo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Seção: Sobre mim em mais detalhes === -->
+    <section class="section">
+      <p class="section-label">Quem sou eu</p>
+      <h2 class="section-title">Um pouco sobre mim</h2>
+
+      <!-- Cards de informação pessoal -->
+      <div class="cards-grid">
+        <!-- Card: Localização -->
+        <div class="card">
+          <div class="card-icon">📍</div>
+          <h3>Localização</h3>
+          <p>Brasil — estudando e desenvolvendo projetos remotamente.</p>
+        </div>
+
+        <!-- Card: Formação atual -->
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3>Formação</h3>
+          <p>Ciências da Computação — UNINTER. Em andamento.</p>
+        </div>
+
+        <!-- Card: Foco atual -->
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>Foco atual</h3>
+          <p>Se aprofundar na jornada de Análise de Dados.</p>
+        </div>
+      </div>
+
+      <!-- Linha separadora -->
+      <hr class="divider" />
+
+      <!-- === Hobbies === -->
+      <p class="section-label">Fora do código</p>
+      <h3 style="font-size:1.4rem; font-weight:700; margin-bottom:1.5rem;">
+        O que me diverte
+      </h3>
+
+      <div class="hobbies-grid">
+        <!-- Cada item de hobby com ícone e descrição -->
+        <div class="hobby-item">
+          <span class="hobby-icon">📚</span>
+          Ler quadrinhos/livros
+        </div>
+        <div class="hobby-item">
+          <span class="hobby-icon">🎮</span>
+          Jogos de lógica
+        </div>
+        <div class="hobby-item">
+          <span class="hobby-icon">🎧</span>
+          Ouvir música 
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ
+       ============================================================ -->
+  <footer>
+    <p>
+      &copy; 2025 Bruno dos Santos Marques Godoys &mdash;
+      <a href="mailto:bruallejo@gmail.com">bruallejo@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- Script de navegação e tema (carregado no final do body) -->
+  <script src="nav.js"></script>
+
+</body>
+</html>
